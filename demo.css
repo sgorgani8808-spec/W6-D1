@@ -1,0 +1,127 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2937;
+  background: #f8fafc;
+}
+
+header,
+.site-header {
+  background: url(images/central_park.jpg) center / cover no-repeat;
+  min-height: 280px;
+  padding: 64px 16px 24px;
+  color: #fff;
+  font-weight: bold;
+}
+
+.brand { 
+  font-size: clamp(1.25rem, 2.5vw + 0.5rem, 2.25rem);
+}
+
+nav {
+  background-color: rgb(255, 245, 238);
+  text-align: center;
+  padding: 6px 8px;
+  height: auto;
+}
+
+nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav li {
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+
+nav a {
+  display: block;
+  padding: 10px 12px;
+  text-decoration: none;
+}
+
+nav a:link { color: #000; }
+nav a:visited { color: #818db3; }
+nav a:hover,
+nav a:focus { color: #333; background: rgba(0,0,0,0.04); }
+nav a:active { color: #753a30; }
+
+.nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.hamburger { display: inline-flex; flex-direction: column; gap: 6px; width: 28px; margin-left: 8px; cursor: pointer; }
+.hamburger span { height: 2px; background: #000; border-radius: 2px; }
+.site-nav { display: none; }
+.nav-toggle:checked ~ .site-nav { display: block; }
+
+main {
+  margin: 24px 16px;
+}
+
+main h1 {
+  color: rgb(129, 141, 179);
+  margin: 0 0 8px;
+}
+
+main img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.cards {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+footer {
+  background-color: rgb(129, 141, 179);
+  color: rgb(211, 218, 240);
+  text-align: center;
+  padding: 16px;
+}
+
+@media (min-width: 600px) {
+  header,
+  .site-header {
+    min-height: 360px;
+    padding: 96px 32px 32px;
+  }
+  .hamburger,
+  .nav-toggle { display: none; }
+  .site-nav { display: block; }
+  nav ul { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+  nav li { display: inline; }
+  nav a { display: inline-block; padding: 8px 12px; border-radius: 6px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 900px) {
+  header,
+  .site-header {
+    min-height: 420px;
+    padding: 120px 48px 40px;
+  }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cards .card:first-child { grid-column: span 2; }
+}
